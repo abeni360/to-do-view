@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>VisitorTracker</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header>
+      <h1><%= @greeting %></h1>
+      <% if @last_visit %>
+        <p>Last visited: <%= @last_visit ? time_ago_in_words_from_now(@last_visit) : "never" %></p>
+      <% end %>
+      <p>Total visits: <%= @total_visits %> | This page visits: <%= @page_visits %></p>
+    </header>
+
+    <nav>
+      <%= link_to "Home", root_path %>
+      <%= link_to "About", about_path %>
+      <%= link_to "Contact", contact_path %>
+    </nav>
+
+    <%= yield %>
+  </body>
+</html>
